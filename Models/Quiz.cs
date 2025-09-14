@@ -1,72 +1,92 @@
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-using System;
-using System.Collections.Generic;
 
-namespace QuizGeneratorApi.Api.Models
+namespace QuizGeneratorApi.Api.Models;
+public class Quiz
 {
-    public class Quiz
-    {
-        [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; }
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string Id { get; set; }
 
-        public string Name { get; set; }
+    [BsonElement("name")]
+    public string Name { get; set; }
 
-        public string Description { get; set; }
+    [BsonElement("description")]
+    public string Description { get; set; }
 
-        public List<Question> Questions { get; set; } = new();
+    [BsonElement("questions")]
+    public List<Question> Questions { get; set; }
 
-        public string Category { get; set; }
+    [BsonElement("category")]
+    public string Category { get; set; }
 
-        public List<string> Tags { get; set; } = new();
+    [BsonElement("tags")]
+    public List<string> Tags { get; set; }
 
-        public string Difficulty { get; set; }
+    [BsonElement("difficulty")]
+    public string Difficulty { get; set; }
 
-        public int? TimeLimit { get; set; }   // nullable, since it can be null in JSON
+    [BsonElement("timeLimit")]
+    public int? TimeLimit { get; set; }
 
-        public int Points { get; set; }
+    [BsonElement("points")]
+    public int Points { get; set; }
 
-        public Stats Stats { get; set; } = new();
+    [BsonElement("stats")]
+    public Stats Stats { get; set; }
 
-        public string CreatedBy { get; set; }
+    [BsonElement("createdBy")]
+    public string CreatedBy { get; set; }
 
-        public bool IsPublic { get; set; }
+    [BsonElement("isPublic")]
+    public bool IsPublic { get; set; }
 
-        public bool IsFeatured { get; set; }
+    [BsonElement("isFeatured")]
+    public bool IsFeatured { get; set; }
 
-        [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
-        public DateTime CreatedAt { get; set; }
+    [BsonElement("createdAt")]
+    public DateTime CreatedAt { get; set; }
 
-        [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
-        public DateTime UpdatedAt { get; set; }
+    [BsonElement("updatedAt")]
+    public DateTime UpdatedAt { get; set; }
 
-        public int __v { get; set; }
-    }
-
-    public class Question
-    {
-        [BsonId]
-        [BsonRepresentation(BsonType.ObjectId)]
-        public string Id { get; set; }
-
-        public string QuestionText { get; set; }
-
-        public List<string> Options { get; set; } = new();
-
-        public int CorrectAnswer { get; set; }
-    }
-
-    public class Stats
-    {
-        public int TotalAttempts { get; set; }
-
-        public double AverageScore { get; set; }
-
-        public int TotalTime { get; set; }
-
-        public double AverageRating { get; set; }
-
-        public List<int> Ratings { get; set; } = new();
-    }
+    [BsonElement("__v")]
+    public int Version { get; set; }
 }
+
+public class Question
+{
+    [BsonId]
+    [BsonRepresentation(BsonType.ObjectId)]
+    public string Id { get; set; }
+    [BsonElement("question")]
+    public string Text { get; set; }
+
+    [BsonElement("options")]
+    public List<string> Options { get; set; }
+
+    [BsonElement("correctAnswer")]
+    public int CorrectAnswer { get; set; }
+}
+
+public class Stats
+{
+    [BsonElement("totalAttempts")]
+    public int TotalAttempts { get; set; }
+
+    [BsonElement("averageScore")]
+    public double AverageScore { get; set; }
+
+    [BsonElement("totalTime")]
+    public double TotalTime { get; set; }
+
+    [BsonElement("averageRating")]
+    public double AverageRating { get; set; }
+
+    [BsonElement("ratings")]
+    public List<int> Ratings { get; set; }
+}
+
+
+
+

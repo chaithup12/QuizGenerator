@@ -96,7 +96,7 @@ public class QuizRepository : IQuizRepository
         );
 
         var update = Builders<Quiz>.Update
-            .Set(q => q.Questions[-1].QuestionText, question.QuestionText)
+            .Set(q => q.Questions[-1].Text, question.Text)
             .Set(q => q.Questions[-1].Options, question.Options)
             .Set(q => q.Questions[-1].CorrectAnswer, question.CorrectAnswer)
             .Set(q => q.UpdatedAt, DateTime.UtcNow);
