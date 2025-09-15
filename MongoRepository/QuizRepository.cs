@@ -58,6 +58,13 @@ public class QuizRepository : IQuizRepository
         var now = DateTime.UtcNow;
         quiz.CreatedAt = now;
         quiz.UpdatedAt = now;
+        if (quiz.Questions.Count > 0)
+        {
+            foreach (var question in quiz.Questions)
+            {
+                question.Id = ObjectId.GenerateNewId().ToString();
+            }
+        }
         await _quizzes.InsertOneAsync(quiz);
         return quiz.Id;
     }

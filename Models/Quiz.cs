@@ -52,6 +52,11 @@ public class Quiz
 
     [BsonElement("__v")]
     public int Version { get; set; }
+    public Quiz()
+    {
+        if (string.IsNullOrEmpty(Id))
+            Id = ObjectId.GenerateNewId().ToString();
+    }
 }
 
 public class Question
@@ -67,6 +72,12 @@ public class Question
 
     [BsonElement("correctAnswer")]
     public int CorrectAnswer { get; set; }
+    public Question()
+    {
+        if (string.IsNullOrEmpty(Id))
+            Id = ObjectId.GenerateNewId().ToString();
+    }
+
 }
 
 public class Stats

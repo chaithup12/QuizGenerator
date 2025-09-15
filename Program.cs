@@ -28,10 +28,29 @@ builder.Services.AddSingleton<IMongoCollection<Quiz>>(sp =>
     return db.GetCollection<Quiz>(settings.QuizzesCollectionName);
 });
 
+builder.Services.AddSingleton<IMongoCollection<User>>(sp =>
+{
+    var db = sp.GetRequiredService<IMongoDatabase>();
+    var settings = sp.GetRequiredService<
+        Microsoft.Extensions.Options.IOptions<MongoConfigSettings>>().Value;
+    return db.GetCollection<User>(settings.UsersCollectionName);
+});
+
 builder.Services.AddScoped<IQuizRepository, QuizRepository>();
 
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddControllers();
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200")
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -51,6 +70,8 @@ if (app.Environment.IsDevelopment())
         c.RoutePrefix = "swagger"; // access at /swagger
     });
 }
+
+app.UseCors("AllowAngular");
 
 app.UseHttpsRedirection();
 
